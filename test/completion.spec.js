@@ -102,7 +102,7 @@ describe('Completion', () => {
       const completion = new Completion('bash');
       t.mock.method(fs, 'readFile', (_, __, callback) => callback(new Error('File read error')));
 
-      assert.rejects(() => completion.getBashScript(), CompletionScriptError);
+      await assert.rejects(() => completion.getBashScript(), CompletionScriptError);
     });
   });
 });
