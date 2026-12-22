@@ -52,7 +52,7 @@ describe('Completion', () => {
     it('should reject with CompletionScriptError on fs error', (t) => {
       t.mock.method(fs, 'appendFile', (_, __, callback) => callback(new Error('File write error')));
       const completion = new Completion('zsh');
-      assert.rejects(() => completion.appendScript('test script'), CompletionScriptError);
+      return assert.rejects(() => completion.appendScript('test script'), CompletionScriptError);
     });
   });
 
